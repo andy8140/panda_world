@@ -56,13 +56,13 @@ export const PANDA_DATA = {
   },
   simei: {
     id: 'simei',
-    name: '可愛四妹 (Xiao Mei)',
-    title: '家族寵兒萌四妹',
+    name: '曙寶 (Shu Bao)',
+    title: '寶家族四公主',
     avatar: './assets/simei.jpg',
     quotes: [
       '「大姊福寶是我的偶像！每天都要抱抱福寶大姊~」',
       '「二姊睿寶三姊輝寶帶我在草地上滾滾樂！」',
-      '「我是寶家族最年幼的可愛小四妹，大家要多寵寵我喔！」',
+      '「我是寶家族最年幼的曙寶四公主，大家要多寵寵我喔！」',
       '「姜爺爺給我特製了鮮奶竹筍奶昔，好喝又營養！」'
     ],
     favFood: 'apple',
@@ -74,7 +74,7 @@ export const PANDA_DATA = {
     title: '全家大團聚',
     avatar: './assets/yard.jpg',
     quotes: [
-      '「樂寶在木椅上打瞌睡，愛寶陪伴著睿寶輝寶與四妹，福寶在樹上高歌，真是溫馨的一家人！」'
+      '「樂寶在木椅上打瞌睡，愛寶陪伴著睿寶輝寶與曙寶，福寶在樹上高歌，真是溫馨的一家人！」'
     ],
     favFood: 'shoot',
     stats: { hunger: 90, happiness: 100, energy: 85, clean: 95 }

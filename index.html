@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>愛寶樂園 寶家族 熊貓家族 互動養成記 | Everland Bao Family Panda World</title>
+  <meta name="description" content="與福寶、愛寶、樂寶、睿寶、輝寶一起生活的愛寶樂園寶家族熊貓互動養成網頁遊戲！餵食竹筍、手作窩窩頭、刷毛玩耍與四季歡樂庭園。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body class="season-spring">
+  <div id="app">
+    <!-- background particle canvas -->
+    <canvas id="ambient-canvas"></canvas>
+
+    <!-- Header Navigation -->
+    <header class="game-header">
+      <div class="header-brand">
+        <div class="logo-icon">🐼</div>
+        <div class="brand-text">
+          <h1>愛寶樂園 寶家族</h1>
+          <span class="sub-title">熊貓家族 歡樂養成庭園</span>
+        </div>
+      </div>
+
+      <div class="header-stats">
+        <div class="stat-pill coin-pill" title="寶貝幣">
+          <span class="pill-icon">🪙</span>
+          <span id="coin-count" class="pill-value">1,200</span>
+        </div>
+
+        <div class="stat-pill level-pill" title="親密等級">
+          <span class="pill-icon">🌟</span>
+          <div class="level-info">
+            <span id="level-badge" class="level-badge">Lv. 1</span>
+            <div class="xp-bar-container">
+              <div id="xp-bar-fill" class="xp-bar-fill" style="width: 35%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <button id="btn-season" class="icon-btn" title="切換庭園季節">
+            <span id="season-icon">🌸</span>
+          </button>
+          <button id="btn-sound" class="icon-btn" title="開關音效與背景音樂">
+            <span id="sound-icon">🔊</span>
+          </button>
+          <button id="btn-help" class="icon-btn" title="遊戲指南與小知識">
+            <span>❓</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Panda Family Switcher Bar -->
+    <nav class="family-selector-nav">
+      <div class="selector-container">
+        <button class="panda-tab active" data-panda="fubao">
+          <div class="tab-avatar-wrap">
+            <img src="./assets/fubao.jpg" alt="福寶" class="tab-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><circle cx=\'50\' cy=\'50\' r=\'45\' fill=\'%23a8e6cf\'/><text x=\'50\' y=\'60\' font-size=\'40\' text-anchor=\'middle\'>🐼</text></svg>'">
+            <span class="tab-badge">大女兒</span>
+          </div>
+          <div class="tab-info">
+            <span class="tab-name">福寶 (Fu Bao)</span>
+            <span class="tab-tag">淘氣福公主</span>
+          </div>
+        </button>
+
+        <button class="panda-tab" data-panda="aibao">
+          <div class="tab-avatar-wrap">
+            <img src="./assets/aibao.jpg" alt="愛寶" class="tab-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><circle cx=\'50\' cy=\'50\' r=\'45\' fill=\'%23ffd3b6\'/><text x=\'50\' y=\'60\' font-size=\'40\' text-anchor=\'middle\'>🐼</text></svg>'">
+            <span class="tab-badge">媽媽</span>
+          </div>
+          <div class="tab-info">
+            <span class="tab-name">愛寶 (Ai Bao)</span>
+            <span class="tab-tag">溫柔神仙媽</span>
+          </div>
+        </button>
+
+        <button class="panda-tab" data-panda="lebao">
+          <div class="tab-avatar-wrap">
+            <img src="./assets/lebao.jpg" alt="樂寶" class="tab-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><circle cx=\'50\' cy=\'50\' r=\'45\' fill=\'%23ffaaa5\'/><text x=\'50\' y=\'60\' font-size=\'40\' text-anchor=\'middle\'>🐼</text></svg>'">
+            <span class="tab-badge">爸爸</span>
+          </div>
+          <div class="tab-info">
+            <span class="tab-name">樂寶 (Le Bao)</span>
+            <span class="tab-tag">搞笑帥氣爸</span>
+          </div>
+        </button>
+
+        <button class="panda-tab" data-panda="twins">
+          <div class="tab-avatar-wrap">
+            <img src="./assets/twins.jpg" alt="睿寶與輝寶" class="tab-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><circle cx=\'50\' cy=\'50\' r=\'45\' fill=\'%23ffd166\'/><text x=\'50\' y=\'60\' font-size=\'40\' text-anchor=\'middle\'>👯‍♀️</text></svg>'">
+            <span class="tab-badge">雙胞胎</span>
+          </div>
+          <div class="tab-info">
+            <span class="tab-name">睿寶 & 輝寶</span>
+            <span class="tab-tag">雙寶姐妹花</span>
+          </div>
+        </button>
+
+        <button class="panda-tab" data-panda="simei">
+          <div class="tab-avatar-wrap">
+            <img src="./assets/simei.jpg" alt="可愛四妹" class="tab-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><circle cx=\'50\' cy=\'50\' r=\'45\' fill=\'%23ffb5a7\'/><text x=\'50\' y=\'60\' font-size=\'40\' text-anchor=\'middle\'>👶</text></svg>'">
+            <span class="tab-badge">四妹</span>
+          </div>
+          <div class="tab-info">
+            <span class="tab-name">可愛四妹 (Xiao Mei)</span>
+            <span class="tab-tag">家族寵兒萌四妹</span>
+          </div>
+        </button>
+
+        <button class="panda-tab yard-tab" data-panda="yard">
+          <div class="tab-avatar-wrap">
+            <img src="./assets/yard.jpg" alt="寶家族庭園" class="tab-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><circle cx=\'50\' cy=\'50\' r=\'45\' fill=\'%2306d6a0\'/><text x=\'50\' y=\'60\' font-size=\'40\' text-anchor=\'middle\'>🏞️</text></svg>'">
+          </div>
+          <div class="tab-info">
+            <span class="tab-name">寶家族大庭園</span>
+            <span class="tab-tag">全家聚會</span>
+          </div>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Game Viewport -->
+    <main class="main-viewport">
+      <!-- Floating Speech Bubble -->
+      <div id="speech-bubble" class="speech-bubble">
+        <span id="speech-text">「我是姜爺爺最寵愛的福寶公主！今天也要吃好多鮮嫩竹筍~」</span>
+        <div class="bubble-arrow"></div>
+      </div>
+
+      <!-- Panda Stage Playground -->
+      <div id="panda-stage" class="panda-stage">
+        <!-- Interactive Panda Sprite Render -->
+        <div id="panda-character" class="panda-character idle">
+          <div class="panda-shadow"></div>
+          <div id="panda-visual" class="panda-visual">
+            <img id="panda-image" src="./assets/fubao.jpg" alt="Active Panda" class="hero-render">
+            <!-- Dynamic Accessories overlay -->
+            <div id="toy-overlay" class="toy-overlay"></div>
+            <!-- Interactive heart particle anchor -->
+            <div id="heart-emitter" class="emitter-anchor"></div>
+          </div>
+          <div id="status-effect" class="status-effect"></div>
+        </div>
+
+        <!-- Yard Placed Toys Slot -->
+        <div id="yard-decorations" class="yard-decorations"></div>
+      </div>
+
+      <!-- Floating Stat Bar Dashboard -->
+      <div class="stats-dashboard">
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-icon">🍱</span>
+            <span class="stat-title">飽足感</span>
+            <span id="stat-hunger-num" class="stat-value">85%</span>
+          </div>
+          <div class="meter-bar"><div id="meter-hunger" class="meter-fill hunger" style="width: 85%;"></div></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-icon">💖</span>
+            <span class="stat-title">快樂值</span>
+            <span id="stat-happiness-num" class="stat-value">90%</span>
+          </div>
+          <div class="meter-bar"><div id="meter-happiness" class="meter-fill happiness" style="width: 90%;"></div></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-icon">⚡</span>
+            <span class="stat-title">體力值</span>
+            <span id="stat-energy-num" class="stat-value">75%</span>
+          </div>
+          <div class="meter-bar"><div id="meter-energy" class="meter-fill energy" style="width: 75%;"></div></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-icon">✨</span>
+            <span class="stat-title">毛髮清潔</span>
+            <span id="stat-clean-num" class="stat-value">95%</span>
+          </div>
+          <div class="meter-bar"><div id="meter-clean" class="meter-fill clean" style="width: 95%;"></div></div>
+        </div>
+      </div>
+
+      <!-- Action Toolbar -->
+      <div class="action-toolbar">
+        <button id="act-feed" class="action-btn">
+          <div class="act-icon">🎋</div>
+          <span class="act-label">餵食美味</span>
+        </button>
+
+        <button id="act-pet" class="action-btn">
+          <div class="act-icon">🫳</div>
+          <span class="act-label">摸摸互動</span>
+        </button>
+
+        <button id="act-groom" class="action-btn">
+          <div class="act-icon">🧹</div>
+          <span class="act-label">刷毛洗澡</span>
+        </button>
+
+        <button id="act-toys" class="action-btn">
+          <div class="act-icon">🧸</div>
+          <span class="act-label">擺放玩具</span>
+        </button>
+
+        <button id="act-nap" class="action-btn">
+          <div class="act-icon">💤</div>
+          <span class="act-label">午睡休息</span>
+        </button>
+      </div>
+
+      <!-- Food Selection Sub-Drawer (Hidden by default) -->
+      <div id="drawer-food" class="action-drawer hidden">
+        <div class="drawer-header">
+          <h3>🎋 選擇鮮美食材 (拖拽或點擊餵食)</h3>
+          <button class="close-drawer-btn" data-target="drawer-food">✕</button>
+        </div>
+        <div class="food-grid">
+          <div class="food-card" data-food="bamboo">
+            <span class="food-emoji">🎋</span>
+            <span class="food-name">新鮮綠竹葉</span>
+            <span class="food-effect">+15 飽足 / +5 快樂</span>
+            <span class="food-count">無限次</span>
+          </div>
+          <div class="food-card" data-food="shoot">
+            <span class="food-emoji">🎍</span>
+            <span class="food-name">鮮嫩竹筍</span>
+            <span class="food-effect">+25 飽足 / +15 快樂</span>
+            <span class="food-count" id="count-shoot">x 10</span>
+          </div>
+          <div class="food-card" data-food="wotou">
+            <span class="food-emoji">🍞</span>
+            <span class="food-name">爺爺特製窩窩頭</span>
+            <span class="food-effect">+40 飽足 / +30 快樂</span>
+            <span class="food-count" id="count-wotou">x 5</span>
+          </div>
+          <div class="food-card" data-food="carrot">
+            <span class="food-emoji">🥕</span>
+            <span class="food-name">甜胡蘿蔔條</span>
+            <span class="food-effect">+20 飽足 / +10 快樂</span>
+            <span class="food-count" id="count-carrot">x 8</span>
+          </div>
+          <div class="food-card" data-food="apple">
+            <span class="food-emoji">🍎</span>
+            <span class="food-name">香甜紅蘋果</span>
+            <span class="food-effect">+20 飽足 / +20 快樂</span>
+            <span class="food-count" id="count-apple">x 5</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Hub Bar -->
+    <footer class="game-footer">
+      <div class="footer-nav">
+        <button id="hub-minigames" class="hub-btn">
+          <span class="hub-icon">🎮</span>
+          <span class="hub-text">歡樂小遊戲</span>
+          <span class="hub-badge">接竹筍/爬樹</span>
+        </button>
+
+        <button id="hub-kitchen" class="hub-btn">
+          <span class="hub-icon">👩‍🍳</span>
+          <span class="hub-text">窩窩頭廚房</span>
+          <span class="hub-badge">手作烘焙</span>
+        </button>
+
+        <button id="hub-scrapbook" class="hub-btn">
+          <span class="hub-icon">📖</span>
+          <span class="hub-text">寶家族寫真集</span>
+          <span class="hub-badge">收藏卡&日誌</span>
+        </button>
+
+        <button id="hub-shop" class="hub-btn">
+          <span class="hub-icon">🛍️</span>
+          <span class="hub-text">寶貝歡樂商店</span>
+          <span class="hub-badge">玩具&裝飾</span>
+        </button>
+
+        <button id="hub-lore" class="hub-btn">
+          <span class="hub-icon">📜</span>
+          <span class="hub-text">熊貓知識與成就</span>
+          <span class="hub-badge">愛寶樂園故事</span>
+        </button>
+      </div>
+    </footer>
+
+    <!-- MODALS SECTION -->
+    
+    <!-- Mini Games Modal -->
+    <div id="modal-minigames" class="modal-overlay hidden">
+      <div class="modal-card modal-large">
+        <div class="modal-header">
+          <h2>🎮 寶家族歡樂小遊戲大廳</h2>
+          <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="game-selection-grid">
+            <div class="game-card" id="select-game-catch">
+              <div class="game-thumb">🎍</div>
+              <div class="game-details">
+                <h3>接竹筍與窩窩頭大挑戰</h3>
+                <p>左右移動熊貓，接到掉落的鮮嫩竹筍與窩窩頭！避開雨滴與落石。</p>
+                <div class="game-meta">
+                  <span class="reward-tag">🪙 賺取寶貝幣</span>
+                  <span class="difficulty-tag">簡單有趣</span>
+                </div>
+                <button id="btn-start-catch" class="start-game-btn">開始遊戲</button>
+              </div>
+            </div>
+
+            <div class="game-card" id="select-game-climb">
+              <div class="game-thumb">🪜</div>
+              <div class="game-details">
+                <h3>寶貝樹架攀爬挑戰</h3>
+                <p>掌握節奏點擊跳躍，幫助福寶與雙胞胎攀登愛寶樂園的木製爬樹架！</p>
+                <div class="game-meta">
+                  <span class="reward-tag">⭐ 獲得高分獎勵</span>
+                  <span class="difficulty-tag">極具挑戰</span>
+                </div>
+                <button id="btn-start-climb" class="start-game-btn">開始攀爬</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Canvas Active Game Screen (Hidden until started) -->
+          <div id="canvas-game-container" class="canvas-game-container hidden">
+            <div class="canvas-header">
+              <span id="canvas-game-title">接竹筍大挑戰</span>
+              <div class="canvas-scores">
+                <span>得分: <strong id="game-score">0</strong></span>
+                <span>生命: <span id="game-lives">❤️❤️❤️</span></span>
+              </div>
+              <button id="btn-quit-game" class="quit-btn">離開遊戲</button>
+            </div>
+            <canvas id="game-canvas" width="640" height="400"></canvas>
+
+            <!-- Mobile Touch Game Controls -->
+            <div id="mobile-game-controls" class="mobile-game-controls">
+              <div id="mobile-catch-controls" class="mobile-ctrl-group hidden">
+                <button id="btn-mobile-left" class="mobile-btn touch-left">◀ 左移</button>
+                <button id="btn-mobile-right" class="mobile-btn touch-right">右移 ▶</button>
+              </div>
+              <div id="mobile-climb-controls" class="mobile-ctrl-group hidden">
+                <button id="btn-mobile-jump" class="mobile-btn touch-jump">🦘 點擊跳躍 Jump!</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kitchen Modal -->
+    <div id="modal-kitchen" class="modal-overlay hidden">
+      <div class="modal-card modal-large">
+        <div class="modal-header">
+          <h2>👩‍🍳 爺爺愛心烘焙工坊與熊貓廚房</h2>
+          <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <!-- Active Random Recipe Header Banner -->
+          <div class="recipe-banner-card">
+            <div class="recipe-title-group">
+              <span id="recipe-icon" class="recipe-icon">🍞</span>
+              <div class="recipe-info">
+                <span class="recipe-badge">今日隨機挑戰食譜</span>
+                <h3 id="recipe-name" class="recipe-name">姜爺爺特製 黃金窩窩頭</h3>
+              </div>
+            </div>
+            <button id="btn-roll-recipe" class="roll-btn" title="隨機換一張新食譜">🎲 刷新隨機食譜</button>
+          </div>
+
+          <div class="kitchen-workspace">
+            <div class="ingredient-shelf">
+              <button class="ing-btn" data-ing="corn">🌽 玉米面 (+30g)</button>
+              <button class="ing-btn" data-ing="soy">🫘 大豆粉 (+20g)</button>
+              <button class="ing-btn" data-ing="rice">🌾 糙米粉 (+20g)</button>
+              <button class="ing-btn" data-ing="egg">🥚 鮮雞蛋 (+1顆)</button>
+              <button class="ing-btn" data-ing="shoot">🎍 鮮竹筍 (+20g)</button>
+              <button class="ing-btn" data-ing="carrot">🥕 甜胡蘿蔔 (+20g)</button>
+              <button class="ing-btn" data-ing="apple">🍎 蜜蘋果 (+20g)</button>
+            </div>
+
+            <div class="mixing-bowl-section">
+              <div class="bowl-visual" id="bowl-visual">
+                <div id="bowl-contents" class="bowl-contents"></div>
+                <span class="bowl-icon">🥣</span>
+              </div>
+              <div class="recipe-progress" id="recipe-progress-container">
+                <!-- Dynamically populated progress -->
+              </div>
+            </div>
+
+            <div class="kitchen-actions">
+              <button id="btn-mix-dough" class="kitchen-main-btn" disabled>🥣 開始揉麵團</button>
+              <button id="btn-steam-wotou" class="kitchen-main-btn" disabled>♨️ 上籠蒸煮 (3秒)</button>
+              <button id="btn-reset-recipe" class="kitchen-secondary-btn">清空重新來</button>
+            </div>
+
+            <div id="steamer-timer" class="steamer-status hidden">
+              <span class="steam-animation">♨️♨️ 美味烹飪蒸煮中... ♨️♨️</span>
+              <div class="steamer-bar"><div id="steam-bar-fill" class="steamer-fill"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrapbook Modal -->
+    <div id="modal-scrapbook" class="modal-overlay hidden">
+      <div class="modal-card modal-large">
+        <div class="modal-header">
+          <h2>📖 寶家族相冊與回億紀錄</h2>
+          <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="scrapbook-tabs">
+            <button class="sb-tab active" data-sb="cards">📸 經典拍立得寫真集</button>
+            <button class="sb-tab" data-sb="diary">📝 寶家族成長日常日誌</button>
+          </div>
+
+          <div id="sb-cards-content" class="sb-content-pane">
+            <div class="photo-cards-grid" id="photo-cards-grid">
+              <!-- Dynamically populated photo cards -->
+            </div>
+          </div>
+
+          <div id="sb-diary-content" class="sb-content-pane hidden">
+            <div class="diary-list" id="diary-list">
+              <!-- Dynamically populated diary entries -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shop Modal -->
+    <div id="modal-shop" class="modal-overlay hidden">
+      <div class="modal-card modal-large">
+        <div class="modal-header">
+          <h2>🛍️ 寶貝歡樂精品商店</h2>
+          <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="shop-balance-banner">
+            <span>當前擁有的寶貝幣：</span>
+            <strong id="shop-coin-display" class="coin-gold">🪙 1,200</strong>
+          </div>
+          <div class="shop-items-grid" id="shop-items-grid">
+            <!-- Dynamically populated shop items -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lore & Achievements Modal -->
+    <div id="modal-lore" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>📜 熊貓知識館與親密成就</h2>
+          <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="lore-sections">
+            <section class="lore-block">
+              <h3>🐼 關於愛寶樂園寶家族 (Bao Family)</h3>
+              <p>寶家族是韓國愛寶樂園 (Everland) 最具人氣的熊貓明星家族。由爸爸樂寶 (Le Bao)、媽媽愛寶 (Ai Bao)，以及她們的大女兒福寶 (Fu Bao)、雙胞胎妹妹睿寶 (Rui Bao) 和輝寶 (Hui Bao) 組成。</p>
+            </section>
+
+            <section class="lore-block">
+              <h3>👴 姜爺爺與宋爺爺的愛心守護</h3>
+              <p>飼養員姜哲遠 (Kang Cheol-won) 爺爺與宋永寬 (Song Young-kwan) 爺爺無微不作地照顧著寶家族，為福寶打造了無數手作竹子玩具、竹鞦韆與花環，建立了深厚動人的溫情絆。</p>
+            </section>
+
+            <section class="lore-block">
+              <h3>🏆 當前成就解鎖狀況</h3>
+              <div id="achievements-list" class="achievements-list">
+                <!-- Dynamically populated achievements -->
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
